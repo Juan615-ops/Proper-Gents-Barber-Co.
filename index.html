@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proper Gents Barber Co.</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #000000;
+      --muted: #555555;
+      --white: #ffffff;
+      --border: #d0d0d0;
+      --max: 1100px;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(255,255,255,0.98);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: .5rem 1rem .8rem;
+      gap: .4rem;
+    }
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .logo {
+      height: 70px;
+      width: auto;
+      display: block;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .65rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .brand strong {
+      font-size: 1rem;
+      letter-spacing: .14em;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      text-transform: uppercase;
+      font-size: .7rem;
+      letter-spacing: .08em;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3rem;
+      padding: 4.5rem 1rem 4rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: .6rem;
+    }
+    .hero-text p {
+      max-width: 30rem;
+      color: var(--muted);
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: .3rem 1.1rem;
+      text-transform: uppercase;
+      font-size: .55rem;
+      letter-spacing: .25em;
+      margin-bottom: 1.2rem;
+    }
+    .btn-row {
+      margin-top: 1.3rem;
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: .6rem 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .62rem;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+    .btn.outline {
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.02);
+    }
+    .hero-card h2 {
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      margin-top: 0;
+    }
+    .hero-card p {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .divider-line {
+      height: 1px;
+      background: var(--border);
+      margin: 1rem 0;
+    }
+
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3.4rem 1rem;
+    }
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .8rem;
+      margin-bottom: .4rem;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .muted { color: var(--muted); font-size: .7rem; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.3rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card h3 {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .7rem;
+      margin-bottom: .5rem;
+    }
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .7rem;
+      margin-top: .7rem;
+    }
+
+    .barbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+    }
+    .barber {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      background: #e0e0e0;
+      margin: 0 auto 1rem;
+      border: 1px solid #999;
+    }
+    .barber h3 {
+      margin-bottom: .25rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .7rem;
+    }
+    .barber p {
+      font-size: .65rem;
+      color: var(--muted);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.3rem;
+    }
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.2rem 1.1rem;
+    }
+    .info-box h3 {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .7rem;
+      margin-top: 0;
+    }
+    .hours-list p {
+      margin: 0.3rem 0;
+      font-size: .68rem;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem .9rem;
+    }
+    form .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: .62rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .25rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: .45rem .5rem;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: .7rem;
+      background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      margin-top: 2rem;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo-wrapper">
+      <img src="/mnt/data/CF521EA4-46EC-493D-9ADC-F1B7606B3915.jpeg" alt="Proper Gents Barber Co. logo" class="logo" />
+    </div>
+    <div class="brand">
+      <strong>Proper Gents</strong>
+      <span>Barber Co.</span>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#hours">Hours</a>
+      <a href="#contact">Book</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <div class="hero-badge">Classic Cuts • Beard Work • Kalamazoo / Battle Creek</div>
+      <h1>Proper Gents Barber Co.</h1>
+      <p>Sharp, timeless grooming for the modern gentleman. Sit down, relax, and let us do what we do best.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="scrollToId('contact')">Book Now</button>
+        <button class="btn outline" onclick="scrollToId('services')">View Services</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h2>Today’s Availability</h2>
+      <p>(Update this manually or connect to your booking app.)</p>
+      <div class="divider-line"></div>
+      <p><strong>Walk-ins:</strong> Welcome</p>
+      <p><strong>Call/Text:</strong> (269) 555-0123</p>
+      <p><strong>Location:</strong> 123 Vintage Row, Kalamazoo, MI</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head">
+      <div>
+        <p class="section-title">Our Services</p>
+        <h2>Keep it Proper</h2>
+      </div>
+      <p class="muted">Traditional techniques, clean lines, straight-razor finishes.</p>
+    </div>
+    <div class="services">
+      <div class="service-card">
+        <h3>Classic Gent Cut</h3>
+        <p>Clipper/scissor, neckline clean, style product.</p>
+        <div class="service-meta">
+          <span>$30</span><span>30 min</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <h3>Skin Fade</h3>
+        <p>Detailed fade, finished with razor outlines.</p>
+        <div class="service-meta">
+          <span>$35</span><span>40 min</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <h3>Beard Shape & Lineup</h3>
+        <p>Trimmer + hot towel + oil.</p>
+        <div class="service-meta">
+          <span>$18</span><span>20 min</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <h3>Hot Towel Shave</h3>
+        <p>Razor shave, hot towel, aftershave.</p>
+        <div class="service-meta">
+          <span>$28</span><span>30 min</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <h3>Kid’s Cut</h3>
+        <p>12 & under, classic finish.</p>
+        <div class="service-meta">
+          <span>$22</span><span>25 min</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="barbers">
+    <div class="section-head">
+      <div>
+        <p class="section-title">Meet the Barbers</p>
+        <h2>The Proper Crew</h2>
+      </div>
+      <p class="muted">Add real photos later or link your IG.</p>
+    </div>
+    <div class="barbers">
+      <div class="barber">
+        <div class="avatar"></div>
+        <h3>Carlos</h3>
+        <p>Owner / Barber • Fades, beards, classic scissor work.</p>
+      </div>
+      <div class="barber">
+        <div class="avatar"></div>
+        <h3>Guest Chair</h3>
+        <p>Rotating local barber. DM to collab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="section-head">
+      <div>
+        <p class="section-title">Visit Us</p>
+        <h2>Hours & Location</h2>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Shop Hours</h3>
+        <div class="hours-list">
+          <p>Mon – Thu: 10:00am – 6:00pm</p>
+          <p>Friday: 9:00am – 6:00pm</p>
+          <p>Saturday: 9:00am – 2:00pm</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <h3>Location</h3>
+        <p>123 Vintage Row<br />Kalamazoo / Battle Creek, MI</p>
+        <p>Parking behind building.</p>
+      </div>
+      <div class="info-box" id="contact">
+        <h3>Book / Contact</h3>
+        <p>Fill this out or plug in your Booksy / Squire / GlossGenius link.</p>
+        <form onsubmit="event.preventDefault(); alert('Form submitted. Connect to backend to actually send it.');">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" required />
+          </div>
+          <div>
+            <label for="service">Service</label>
+            <select id="service">
+              <option>Classic Gent Cut</option>
+              <option>Skin Fade</option>
+              <option>Beard Shape</option>
+              <option>Hot Towel Shave</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred Date</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="full">
+            <label for="msg">Notes</label>
+            <textarea id="msg" placeholder="Tell us what you’re going for..."></textarea>
+          </div>
+          <div class="full">
+            <button class="btn" type="submit">Request Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Proper Gents Barber Co. • All Rights Reserved
+</footer>
+
+<script>
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
